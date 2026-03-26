@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 21st Birthday, Shania! 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a96e;
+    --rose: #e8a0b0;
+    --deep: #1a0a12;
+    --cream: #fdf6ee;
+    --blush: #f5d5df;
+    --magenta: #c2185b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--rose);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, opacity 0.3s;
+    mix-blend-mode: screen;
+    opacity: 0.7;
+  }
+
+  /* Particles */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 20px;
+    background: linear-gradient(to bottom, rgba(26,10,18,0.95), transparent);
+  }
+
+  nav button {
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 10px 28px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+  }
+  nav button::after {
+    content: '';
+    position: absolute;
+    bottom: 6px; left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 60%; height: 1px;
+    background: var(--gold);
+    transition: transform 0.3s;
+  }
+  nav button:hover, nav button.active {
+    color: var(--gold);
+  }
+  nav button:hover::after, nav button.active::after {
+    transform: translateX(-50%) scaleX(1);
+  }
+
+  /* SECTIONS */
+  section {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+  section.active { display: flex; }
+
+  /* ===== SECTION 1: HERO ===== */
+  #hero {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px 60px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 70%, rgba(232,160,176,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 60% at 80% 20%, rgba(194,24,91,0.06) 0%, transparent 50%);
+  }
+
+  .ornament {
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.5em;
+    opacity: 0.7;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.2s;
+    opacity: 0;
+  }
+
+  .hero-age {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 20vw, 14rem);
+    font-weight: 700;
+    line-height: 0.85;
+    background: linear-gradient(135deg, var(--gold) 0%, #fff6e0 40%, var(--rose) 70%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.4s;
+    opacity: 0;
+    position: relative;
+  }
+  .hero-age::before {
+    content: '21';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: blur(30px);
+    opacity: 0.4;
+    z-index: -1;
+  }
+
+  .hero-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.6s;
+    opacity: 0;
+    text-shadow: 0 0 60px rgba(232,160,176,0.5);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--rose);
+    letter-spacing: 0.15em;
+    margin-top: 16px;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.8s;
+    opacity: 0;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 32px 0;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 1s;
+    opacity: 0;
+  }
+  .hero-divider span { color: var(--gold); font-size: 1.2rem; }
+  .hero-divider::before, .hero-divider::after {
+    content: '';
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .hero-divider::after { background: linear-gradient(90deg, var(--gold), transparent); }
+
+  .hero-message {
+    max-width: 520px;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: rgba(253,246,238,0.75);
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 1.2s;
+    opacity: 0;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.4;
+    animation: fadeUp 1s ease forwards, bounce 2s ease-in-out infinite;
+    animation-delay: 1.8s, 2.5s;
+    opacity: 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+  }
+  .scroll-hint svg {
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  /* Floating roses */
+  .rose { position: absolute; pointer-events: none; font-size: 1.5rem; opacity: 0; animation: floatRose 6s ease-in infinite; }
+
+  /* ===== SECTION 2: VIDEO ===== */
+  #video-section {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px 60px;
+    gap: 40px;
+  }
+
+  .section-title {
+    text-align: center;
+  }
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 12px;
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+  .section-heading em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .video-container {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(201,169,110,0.3),
+      0 30px 80px rgba(0,0,0,0.7),
+      0 0 120px rgba(201,169,110,0.08);
+  }
+
+  .video-frame {
+    position: relative;
+    background: #0d0509;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    color: rgba(253,246,238,0.5);
+    text-align: center;
+    padding: 40px;
+  }
+  .video-placeholder svg {
+    width: 60px; height: 60px;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+  .video-placeholder p { font-size: 0.9rem; line-height: 1.6; max-width: 300px; }
+
+  .video-embed {
+    width: 100%; height: 100%;
+    display: none;
+  }
+  .video-embed.active { display: block; }
+
+  .video-input-area {
+    padding: 24px;
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(201,169,110,0.15);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .video-input-area input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 3px;
+    padding: 12px 16px;
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .video-input-area input::placeholder { color: rgba(253,246,238,0.3); }
+  .video-input-area input:focus { border-color: var(--gold); }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #a07840);
+    color: var(--deep);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 3px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.2s;
+    white-space: nowrap;
+  }
+  .btn-gold:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .video-corner { position: absolute; width: 24px; height: 24px; }
+  .video-corner.tl { top: -1px; left: -1px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+  .video-corner.tr { top: -1px; right: -1px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+  .video-corner.bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+  .video-corner.br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+
+  /* ===== SECTION 3: WISHES ===== */
+  #wishes-section {
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px 60px;
+    gap: 48px;
+  }
+
+  .wishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 960px;
+  }
+
+  .wish-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(201,169,110,0.04) 100%);
+    border: 1px solid rgba(201,169,110,0.15);
+    border-radius: 4px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .wish-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(201,169,110,0.08);
+  }
+  .wish-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .wish-card:hover::before { opacity: 1; }
+
+  .wish-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .wish-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .wish-text {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: rgba(253,246,238,0.7);
+    font-style: italic;
+  }
+
+  /* MUSIC PLAYER */
+  .music-player {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(26,10,18,0.92);
+    border: 1px solid rgba(201,169,110,0.25);
+    border-radius: 50px;
+    padding: 10px 20px 10px 10px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    transition: all 0.4s;
+  }
+
+  .music-btn {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #a07840);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--deep);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .music-btn:hover { transform: scale(1.1); }
+
+  .music-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .music-title {
+    font-size: 0.75rem;
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .music-artist {
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .music-wave {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 20px;
+  }
+  .music-wave span {
+    display: block;
+    width: 3px;
+    background: var(--rose);
+    border-radius: 2px;
+    animation: wave 1.2s ease-in-out infinite;
+  }
+  .music-wave span:nth-child(2) { animation-delay: 0.15s; height: 60%; }
+  .music-wave span:nth-child(3) { animation-delay: 0.3s; height: 90%; }
+  .music-wave span:nth-child(4) { animation-delay: 0.45s; height: 50%; }
+  .music-wave span:nth-child(5) { animation-delay: 0.6s; height: 75%; }
+  .music-wave.paused span { animation-play-state: paused; height: 4px !important; }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+    animation: confettiFall linear forwards;
+  }
+
+  /* KEYFRAMES */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatRose {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+  @keyframes wave {
+    0%, 100% { height: 30%; }
+    50% { height: 100%; }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(0) rotateZ(0deg); }
+    100% { opacity: 0; transform: translateY(100vh) rotateZ(720deg); }
+  }
+  @keyframes ringPulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,169,110,0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(201,169,110,0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .music-player { right: 12px; bottom: 12px; }
+    .wishes-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== SPLASH SCREEN ===== */
+  #splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(ellipse at 50% 40%, #2a0818 0%, #0d0307 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+    padding: 32px;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  #splash.hide {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+  }
+  .splash-petals {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .splash-petal {
+    position: absolute;
+    font-size: 1.4rem;
+    animation: floatRose 5s ease-in infinite;
+    opacity: 0;
+  }
+  .splash-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    color: var(--cream);
+    text-shadow: 0 0 60px rgba(232,160,176,0.6);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .splash-age {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 18vw, 10rem);
+    font-weight: 700;
+    line-height: 0.9;
+    background: linear-gradient(135deg, var(--gold) 0%, #fff6e0 40%, var(--rose) 70%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .splash-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(0.95rem, 3vw, 1.2rem);
+    color: var(--rose);
+    letter-spacing: 0.12em;
+    margin-bottom: 48px;
+    opacity: 0.85;
+  }
+  .splash-btn {
+    background: linear-gradient(135deg, var(--gold), #a07840);
+    color: var(--deep);
+    border: none;
+    padding: 18px 52px;
+    border-radius: 60px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: 0 0 40px rgba(201,169,110,0.45), 0 8px 24px rgba(0,0,0,0.4);
+    animation: splashPulse 2s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+  }
+  .splash-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    border-radius: 60px;
+  }
+  .splash-btn:active { transform: scale(0.97); }
+  .splash-note {
+    margin-top: 18px;
+    font-size: 0.72rem;
+    color: rgba(201,169,110,0.4);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  @keyframes splashPulse {
+    0%, 100% { box-shadow: 0 0 40px rgba(201,169,110,0.45), 0 8px 24px rgba(0,0,0,0.4); }
+    50% { box-shadow: 0 0 70px rgba(201,169,110,0.7), 0 8px 24px rgba(0,0,0,0.4); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== SPLASH SCREEN ===== -->
+<div id="splash">
+  <div class="splash-petals" id="splashPetals"></div>
+  <div class="splash-title">Shania Sulfina</div>
+  <div class="splash-age">21</div>
+  <div class="splash-sub">Selamat Ulang Tahun 🎂</div>
+  <button class="splash-btn" onclick="enterSite()">🎁 Buka Hadiah</button>
+  <p class="splash-note">🔊 Aktifkan volume untuk pengalaman terbaik</p>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="particles"></canvas>
+
+<!-- Music Player -->
+<div class="music-player" id="musicPlayer">
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+    <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+  </button>
+  <div class="music-info">
+    <div class="music-title">♪ Happy Birthday</div>
+    <div class="music-artist">Special for Shania</div>
+  </div>
+  <div class="music-wave paused" id="musicWave">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav>
+  <button class="active" onclick="showSection('hero')">✦ Beranda</button>
+  <button onclick="showSection('video-section')">✦ Video</button>
+  <button onclick="showSection('wishes-section')">✦ Harapan</button>
+</nav>
+
+<!-- SECTION 1: HERO -->
+<section id="hero" class="active">
+  <div class="hero-bg"></div>
+
+  <div class="ornament">✦ &nbsp; Dua Puluh Satu &nbsp; ✦</div>
+  <div class="hero-age">21</div>
+  <div class="hero-name">Shania Sulfina</div>
+  <div class="hero-subtitle">Selamat Ulang Tahun yang ke-21, Cantik</div>
+
+  <div class="hero-divider"><span>✦</span></div>
+
+  <p class="hero-message">
+    Semoga kamu menjadi lebih baik dari tahun-tahun sebelumnya, cita-cita dan harapanmu dapat tercapai sesuai dengan bayanganmu 🌸
+  </p>
+
+  <div class="scroll-hint">
+    SCROLL
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- SECTION 2: VIDEO -->
+<section id="video-section">
+  <div class="section-title">
+    <div class="section-label">✦ Kenangan Istimewa ✦</div>
+    <h2 class="section-heading">Sebuah <em>Video</em><br>Untukmu</h2>
+  </div>
+
+  <div class="video-container" style="max-width:780px; width:100%">
+    <div class="video-corner tl"></div>
+    <div class="video-corner tr"></div>
+    <div class="video-corner bl"></div>
+    <div class="video-corner br"></div>
+
+    <div class="video-frame" id="videoFrame" style="aspect-ratio:16/9; cursor:pointer;" onclick="triggerJumpscare()">
+
+      <!-- Overlay sebelum diklik -->
+      <div id="jumpscareOverlay" style="
+        position:absolute; inset:0;
+        display:flex; flex-direction:column;
+        align-items:center; justify-content:center;
+        background: radial-gradient(ellipse at center, #2a0a1a 0%, #0d0307 100%);
+        z-index:10; gap:16px;
+      ">
+        <div style="position:relative; width:90px; height:90px; display:flex; align-items:center; justify-content:center;">
+          <div style="position:absolute; inset:0; border-radius:50%; border:2px solid var(--gold); animation:ringPulse 1.5s ease-out infinite;"></div>
+          <div style="position:absolute; inset:-14px; border-radius:50%; border:1px solid rgba(201,169,110,0.3); animation:ringPulse 1.5s ease-out infinite 0.4s;"></div>
+          <div style="width:70px; height:70px; border-radius:50%; background:linear-gradient(135deg,var(--gold),#a07840); display:flex; align-items:center; justify-content:center; box-shadow:0 0 40px rgba(201,169,110,0.5);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#1a0a12"><polygon points="8,5 19,12 8,19"/></svg>
+          </div>
+        </div>
+        <p style="color:var(--rose); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1rem; letter-spacing:0.1em; opacity:0.8;">Ketuk untuk membuka hadiah video 🎁</p>
+        <p style="color:rgba(201,169,110,0.4); font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase;">⚠️ Pastikan volume aktif</p>
+      </div>
+
+      <!-- Flash putih jumpscare -->
+      <div id="jumpFlash" style="position:absolute; inset:0; background:white; opacity:0; pointer-events:none; z-index:20;"></div>
+
+      <video id="videoPlayer"
+             src="birthday.mp4"
+             style="width:100%; height:100%; object-fit:contain; background:#000; display:block;"
+             controls
+             playsinline>
+      </video>
+    </div>
+  </div>
+
+  <p style="font-size:0.85rem; color:rgba(253,246,238,0.35); letter-spacing:0.1em; text-align:center;">
+    Video spesial untuk Shania Sulfina 🎂
+  </p>
+</section>
+
+<!-- Fullscreen flash -->
+<div id="fullscreenFlash" style="position:fixed; inset:0; background:white; opacity:0; pointer-events:none; z-index:9000;"></div>
+
+<!-- SECTION 3: WISHES -->
+<section id="wishes-section">
+  <div class="section-title">
+    <div class="section-label">✦ Doa & Harapan ✦</div>
+    <h2 class="section-heading">Untukmu, <em>Shania</em></h2>
+  </div>
+
+  <div class="wishes-grid">
+    <div class="wish-card">
+      <span class="wish-icon">🌸</span>
+      <div class="wish-title">Kebahagiaan Abadi</div>
+      <p class="wish-text">Semoga di usia 21 ini, hatimu selalu dipenuhi kebahagiaan yang tulus. Seperti bunga yang mekar di pagi hari — segar, cantik, dan penuh harapan.</p>
+    </div>
+
+    <div class="wish-card">
+      <span class="wish-icon">⭐</span>
+      <div class="wish-title">Mimpi Setinggi Bintang</div>
+      <p class="wish-text">Semoga setiap impian yang kau miliki terwujud satu per satu. Tidak ada batas untuk apa yang bisa kamu raih — langit bukan batasmu, Shania.</p>
+    </div>
+
+    <div class="wish-card">
+      <span class="wish-icon">💛</span>
+      <div class="wish-title">Cinta & Kasih Sayang</div>
+      <p class="wish-text">Semoga kamu selalu dikelilingi oleh orang-orang yang tulus mencintaimu — keluarga, sahabat, dan semua yang menyayangimu dari hati.</p>
+    </div>
+
+    <div class="wish-card">
+      <span class="wish-icon">🦋</span>
+      <div class="wish-title">Tumbuh & Berkembang</div>
+      <p class="wish-text">Usia 21 adalah awal dari petualangan hidupmu yang sesungguhnya. Berkembanglah seperti kupu-kupu — bebas, indah, dan penuh warna.</p>
+    </div>
+
+    <div class="wish-card">
+      <span class="wish-icon">🌙</span>
+      <div class="wish-title">Kesehatan & Kekuatan</div>
+      <p class="wish-text">Semoga tubuh dan jiwamu selalu sehat. Dalam setiap langkah yang kamu ambil, semoga kamu memiliki kekuatan untuk melewati segala rintangan.</p>
+    </div>
+
+    <div class="wish-card">
+      <span class="wish-icon">✨</span>
+      <div class="wish-title">Masa Depan Cerah</div>
+      <p class="wish-text">Happy 21st Birthday, Shania Sulfina! Semoga setiap hari yang kamu jalani lebih baik dari hari sebelumnya. Kamu luar biasa. 🎂</p>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top: 12px;">
+    <button class="btn-gold" onclick="launchConfetti()" style="padding:14px 40px; font-size:1rem; animation: pulse 2s infinite;">
+      🎉 Rayakan!
+    </button>
+  </div>
+</section>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="backsound.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      cursorRing.style.left = e.clientX + 'px';
+      cursorRing.style.top = e.clientY + 'px';
+    }, 80);
+  });
+
+  // Particles
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  const stars = Array.from({length: 80}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.2 + 0.3,
+    o: Math.random() * 0.5 + 0.1,
+    s: Math.random() * 0.3 + 0.1,
+  }));
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+      s.o += Math.sin(Date.now() * s.s * 0.002) * 0.01;
+      s.o = Math.max(0.05, Math.min(0.6, s.o));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(201,169,110,${s.o})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+
+  // Floating roses on hero
+  function spawnRose() {
+    const rose = document.createElement('div');
+    rose.className = 'rose';
+    rose.textContent = ['🐱','🐈','😺','😸','🐾'][Math.floor(Math.random()*5)];
+    rose.style.left = Math.random() * 100 + 'vw';
+    rose.style.animationDuration = (5 + Math.random() * 4) + 's';
+    rose.style.animationDelay = (Math.random() * 2) + 's';
+    rose.style.fontSize = (1 + Math.random()) + 'rem';
+    document.getElementById('hero').appendChild(rose);
+    setTimeout(() => rose.remove(), 10000);
+  }
+  setInterval(spawnRose, 1500);
+
+  // Section navigation
+  function showSection(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const idx = ['hero','video-section','wishes-section'].indexOf(id);
+    document.querySelectorAll('nav button')[idx].classList.add('active');
+  }
+
+  // ===== JUMPSCARE VIDEO =====
+  const videoPlayer = document.getElementById('videoPlayer');
+
+  function triggerJumpscare() {
+    const overlay = document.getElementById('jumpscareOverlay');
+    if (!overlay) return; // sudah pernah diklik
+
+    // 1. Stop backsound
+    if (playing) {
+      audio.pause();
+      document.getElementById('playIcon').style.display = '';
+      document.getElementById('pauseIcon').style.display = 'none';
+      document.getElementById('musicWave').classList.add('paused');
+      playing = false;
+    }
+
+    // 2. Flash putih cepat (efek jumpscare)
+    const flash = document.getElementById('fullscreenFlash');
+    flash.style.transition = 'none';
+    flash.style.opacity = '1';
+    setTimeout(() => {
+      flash.style.transition = 'opacity 0.3s';
+      flash.style.opacity = '0';
+    }, 80);
+
+    // 3. Getar layar
+    document.body.style.transition = 'transform 0.05s';
+    const shakes = [[-4,2],[4,-3],[-3,4],[3,-2],[-2,3],[0,0]];
+    shakes.forEach((s, i) => {
+      setTimeout(() => {
+        document.body.style.transform = i < shakes.length-1
+          ? `translate(${s[0]}px, ${s[1]}px)`
+          : 'translate(0,0)';
+      }, i * 50);
+    });
+
+    // 4. Hapus overlay & langsung play video
+    setTimeout(() => {
+      overlay.style.transition = 'opacity 0.15s';
+      overlay.style.opacity = '0';
+      setTimeout(() => {
+        overlay.remove();
+        document.getElementById('videoFrame').onclick = null;
+        document.getElementById('videoFrame').style.cursor = 'default';
+        videoPlayer.play().catch(() => {});
+      }, 150);
+    }, 100);
+  }
+
+  // Juga stop musik kalau user tekan play manual di kontrol video
+  videoPlayer.addEventListener('play', () => {
+    if (playing) {
+      audio.pause();
+      document.getElementById('playIcon').style.display = '';
+      document.getElementById('pauseIcon').style.display = 'none';
+      document.getElementById('musicWave').classList.add('paused');
+      playing = false;
+    }
+  });
+
+  // Music
+  let playing = false;
+  const audio = document.getElementById('bgMusic');
+  audio.volume = 0.4;
+
+  // Splash screen kucing melayang
+  const splashPetals = document.getElementById('splashPetals');
+  const cats = ['🐱','🐈','😺','😸','🐾'];
+  for (let i = 0; i < 10; i++) {
+    const p = document.createElement('div');
+    p.className = 'splash-petal';
+    p.textContent = cats[Math.floor(Math.random() * cats.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (4 + Math.random() * 4) + 's';
+    p.style.animationDelay = (Math.random() * 4) + 's';
+    p.style.fontSize = (1 + Math.random() * 0.8) + 'rem';
+    splashPetals.appendChild(p);
+  }
+
+  function enterSite() {
+    // Play musik langsung saat tombol splash ditekan
+    audio.play().then(() => {
+      playing = true;
+      document.getElementById('playIcon').style.display = 'none';
+      document.getElementById('pauseIcon').style.display = '';
+      document.getElementById('musicWave').classList.remove('paused');
+    }).catch(() => {});
+
+    // Sembunyikan splash
+    const splash = document.getElementById('splash');
+    splash.classList.add('hide');
+    setTimeout(() => splash.remove(), 900);
+  }
+
+  function toggleMusic() {
+    if (playing) {
+      audio.pause();
+      document.getElementById('playIcon').style.display = '';
+      document.getElementById('pauseIcon').style.display = 'none';
+      document.getElementById('musicWave').classList.add('paused');
+    } else {
+      audio.play().catch(() => {});
+      document.getElementById('playIcon').style.display = 'none';
+      document.getElementById('pauseIcon').style.display = '';
+      document.getElementById('musicWave').classList.remove('paused');
+    }
+    playing = !playing;
+  }
+
+  // Confetti
+  function launchConfetti() {
+    const colors = ['#c9a96e','#e8a0b0','#fdf6ee','#c2185b','#f5d5df','#fff'];
+    for (let i = 0; i < 120; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        c.style.width = (6 + Math.random() * 8) + 'px';
+        c.style.height = (6 + Math.random() * 8) + 'px';
+        c.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+        c.style.animationDelay = (Math.random() * 0.5) + 's';
+        c.style.opacity = 1;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+      }, i * 20);
+    }
+  }
+
+  // Mobile: disable custom cursor on touch devices
+  if ('ontouchstart' in window) {
+    document.getElementById('cursor').style.display = 'none';
+    document.getElementById('cursorRing').style.display = 'none';
+    document.body.style.cursor = 'auto';
+  }
+</script>
+</body>
+</html>
